@@ -1,0 +1,43 @@
+
+name: Website Automated Testing
+
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  test-website:
+    name: Test Website Files
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Get repository code
+        uses: actions/checkout@v4
+
+      - name: Check index.html exists
+        run: |
+          if [ -f index.html ]; then
+            echo "SUCCESS: index.html exists!"
+          else
+            echo "ERROR: index.html is missing!"
+            exit 1
+          fi
+
+      - name: Check README.md exists
+        run: |
+          if [ -f README.md ]; then
+            echo "SUCCESS: README.md exists!"
+          else
+            echo "ERROR: README.md is missing!"
+            exit 1
+          fi
+
+      - name: Testing completed
+        run: echo "All website file checks passed!"
