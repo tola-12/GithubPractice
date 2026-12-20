@@ -1,43 +1,41 @@
-
-name: Website Automated Testing
+name: Website Testing
 
 on:
   push:
     branches:
       - main
-
   pull_request:
     branches:
       - main
-
   workflow_dispatch:
 
 jobs:
-  test-website:
-    name: Test Website Files
+  test:
+    name: Check Website Files & JS Syntax
     runs-on: ubuntu-latest
 
     steps:
-      - name: Get repository code
+      # 1. ទាញ source code ពី repository ចូល runner
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Check index.html exists
+      # 2. ពិនិត្យថា files ចាំបាច់មាននៅក្នុង project
+      - name: Check required website files
         run: |
-          if [ -f index.html ]; then
-            echo "SUCCESS: index.html exists!"
-          else
-            echo "ERROR: index.html is missing!"
-            exit 1
-          fi
+          test -f index.html
+          test -f style.css
+          test -f script.js
 
-      - name: Check README.md exists
-        run: |
-          if [ -f README.md ]; then
-            echo "SUCCESS: README.md exists!"
-          else
-            echo "ERROR: README.md is missing!"
-            exit 1
-          fi
+      # 3. ដំឡើង Node.js (LTS) លើ runner ដើម្បីប្រើ node --check
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm" # ប្រើបានបើមាន package-lock.json; បើគ្មាន អាចលុបបន្ទាត់នេះចេញ
 
-      - name: Testing completed
-        run: echo "All website file checks passed!"
+      # 4. ពិនិត្យ syntax error របស់ script.js (exit 0 = pass, exit 1 = fail)
+      - name: Check script.js syntax
+        run: node --check script.js
+
+      - name: Success message
+        run: echo "All files exist and script.js syntax is valid!"

@@ -1,11 +1,91 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Git &amp; Workflow Study Hub</title>
+
+  <!-- ភ្ជាប់ Font Awesome សម្រាប់ Icons ក្នុង UI (ជៀសវាងការប្រើ Emoji) -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <!-- ភ្ជាប់ Stylesheet របស់ Website -->
+  <link rel="stylesheet" href="style.css" />
+  <!-- ប្រើ defer ដើម្បីឱ្យ DOM render រួចសិន មុនពេល run script.js -->
+  <script src="script.js" defer></script>
 </head>
 <body>
-    <h1>Hello World</h1>
+  <!-- Header: ឈ្មោះ study site និងប៊ូតុង toggle Light/Dark theme -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <div class="brand">
+        <i class="fa-solid fa-terminal" aria-hidden="true"></i>
+        <div>
+          <h1>Git &amp; Workflow Study Hub</h1>
+          <p>Interactive notes for Git, CMD/Terminal, Branching, and GitHub Actions</p>
+        </div>
+      </div>
+
+      <button id="themeToggle" class="btn btn-ghost" type="button">
+        <i id="themeIcon" class="fa-solid fa-moon" aria-hidden="true"></i>
+        <span id="themeText">Dark Mode</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container layout">
+    <!-- ផ្នែកស្វែងរក និង Filter មេរៀនតាម Category -->
+    <section class="controls card" aria-label="Study filters">
+      <div class="search-box">
+        <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+        <input
+          id="searchInput"
+          type="search"
+          placeholder="Search commands or concepts (e.g. switch, checkout, yaml, pull)..."
+        />
+      </div>
+
+      <div id="categoryTabs" class="tabs" role="tablist">
+        <button class="tab is-active" data-category="all" type="button">All</button>
+        <button class="tab" data-category="git" type="button">Git &amp; CMD</button>
+        <button class="tab" data-category="workflow" type="button">Workflow YAML</button>
+        <button class="tab" data-category="team" type="button">Team Flow</button>
+      </div>
+    </section>
+
+    <!-- Study Cards Grid: render ដោយ JavaScript ពី studyLessons array -->
+    <section aria-label="Study lessons">
+      <div id="lessonsGrid" class="lessons-grid"></div>
+    </section>
+
+    <!-- Interactive CMD / Git Sandbox: ហ្វឹកហាត់វាយ command ផ្ទាល់ -->
+    <section class="card sandbox" aria-labelledby="sandboxTitle">
+      <div class="sandbox-head">
+        <div>
+          <h2 id="sandboxTitle">CMD / Git Practice Sandbox</h2>
+          <p>Try typing: <code>git status</code>, <code>git switch -c feature-ui</code>, <code>git add .</code>, <code>git commit -m "init"</code>, <code>git push</code>, or <code>help</code></p>
+        </div>
+        <button id="clearTerminalBtn" class="btn btn-ghost" type="button">
+          <i class="fa-solid fa-rotate-left" aria-hidden="true"></i>
+          Clear
+        </button>
+      </div>
+
+      <div id="terminalOutput" class="terminal-output" aria-live="polite"></div>
+
+      <form id="terminalForm" class="terminal-form">
+        <span class="prompt">~/GithubPractice (main)$</span>
+        <input
+          id="terminalInput"
+          type="text"
+          autocomplete="off"
+          placeholder="Type a Git or workflow command..."
+          required
+        />
+        <button class="btn btn-primary" type="submit">Run</button>
+      </form>
+    </section>
+  </main>
 </body>
 </html>
