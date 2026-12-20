@@ -207,7 +207,7 @@ function initEvents() {
 
   initCopyButtons();
 }
-
+]
 renderLessons();
 initEvents();
 appendTerminalLine("Welcome! Practice Git, CMD, and Workflow commands here.", "term-ok");
